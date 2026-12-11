@@ -2,15 +2,15 @@
 
 FRAME is a local-first photography learning tool. It runs as a static GitHub Pages site with no application backend, account, database, API key, or photo-upload service.
 
-## Camera model
+## Camera engine
 
-- Exposure is calculated in EV100 from the selected approximate scene-light level, aperture, shutter time, ISO, exposure compensation and ND attenuation.
-- The exposure meter reports the difference between the selected light estimate and the camera settings. One stop of aperture, shutter, ISO, exposure compensation or ND has the corresponding one-stop effect.
-- Recommendations choose an aperture for the subject count, enforce a shutter guideline based on focal length / APS-C crop and subject movement, then solve ISO to balance exposure. Where the available ISO/aperture range cannot fully compensate, the residual is shown.
-- Depth of field is calculated with the thin-lens hyperfocal equations, using an APS-C reference profile (1.5x crop, 0.019 mm circle of confusion), focal length, aperture and a selectable focus distance. Near focus, far focus and hyperfocal distance are displayed.
-- Focal length crops tighter relative to the source frame. A single flat photograph cannot reveal additional scene area at a wider focal length, and perspective changes only when camera position changes.
+- Exposure is calculated in EV100 from the selected approximate scene-light level, aperture, shutter time, ISO, exposure compensation and ND attenuation. A one-stop change to any exposure variable has the corresponding one-stop effect.
+- The meter shows over/under exposure relative to the selected light estimate. Positive exposure compensation intentionally increases exposure.
+- Recommendations select an aperture based on subject count, enforce a shutter guideline based on focal length / APS-C crop and subject movement, then solve ISO to balance exposure. If the available aperture and ISO range cannot fully compensate, the residual is visible.
+- Depth of field is calculated with thin-lens hyperfocal equations, using an APS-C reference profile (1.5x crop, 0.019 mm circle of confusion), focal length, aperture and a selectable focus distance. Near focus, far focus and hyperfocal distance are displayed.
 - Shutter speed is evaluated against a reciprocal-focal-length guideline and a movement guideline (still, moderate, fast). A static image cannot show actual motion blur.
-- White-balance and ISO-grain preview treatments are illustrative. They are not sensor-accurate RAW processing or a calibrated colour pipeline.
+- Focal length crops tighter relative to the source frame. A flat photograph cannot reveal additional scene area at a wider focal length, and perspective changes only when camera position changes.
+- White-balance and ISO-grain preview treatments are illustrative; they are not sensor-accurate RAW processing or a calibrated colour pipeline.
 
 ## Photo workflow
 
@@ -18,7 +18,7 @@ FRAME is a local-first photography learning tool. It runs as a static GitHub Pag
 - EXIF inspection for supported files; RAW decoding through LibRaw WebAssembly when browser and format support allow it.
 - Uploaded-photo focal framing is referenced to the EXIF focal length when available.
 - Non-destructive export to a separate PNG preview. The original image or RAW file is never overwritten.
-- Depth-of-field and motion are presented as calculated guidance, not fabricated blur over a flat photograph.
+- Depth of field and motion are presented as calculated guidance, not fabricated blur over a flat photograph.
 
 ## Run
 
