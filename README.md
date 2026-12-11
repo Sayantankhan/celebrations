@@ -1,37 +1,40 @@
 # FRAME — Camera Field Guide
 
-A local-first, browser-based photography learning tool. The GitHub Pages site runs without an application backend, account, database, API key, or image upload service.
+FRAME is a local-first, browser-based photography learning tool. It runs as a static GitHub Pages site with no application backend, account, database, API key, or photo-upload service.
 
 ## What is included
 
-- Scene presets: Bengali wedding, wedding/event, group portrait, portrait, landscape, wildlife, sports/action, street, night, product, and architecture.
-- Shooting conditions: available light, subject movement, and number of people/subjects.
-- Seven camera controls: focal length, aperture, shutter speed, ISO, exposure compensation, white balance, and a variable-strength ND filter (1–10 stops, ND2–ND1000). ND attenuation feeds the exposure estimate and suggested settings.
-- Live exposure-triangle estimate relative to each scene's baseline.
-- Rule-based recommendations that adapt to scene and shooting conditions, including stop-based ND compensation.
-- Teaching overlays for depth of field, motion blur, ISO noise, white balance, and exposure.
-- Local JPEG/PNG/WebP photo preview and EXIF inspection.
-- Browser-side RAW decoding through LibRaw WebAssembly (CR2, NEF, ARW, DNG and other formats supported by the LibRaw build).
-- Non-destructive workflow: original files are never overwritten. Export creates a separate PNG preview.
+- Camera controls for focal length, aperture, shutter speed, ISO, exposure compensation, white balance, and a variable-strength ND filter (1–10 stops).
+- A live exposure-triangle estimate, relative to the sample reference or to a complete aperture / shutter / ISO EXIF baseline when one is available.
+- Rule-based setup suggestions that adapt to lighting, subject movement, subject count, and ND-filter compensation.
+- Illustrative preview layers for framing/zoom, depth of field, motion/camera shake, ISO noise, white balance, and exposure.
+- Local JPEG, PNG, WebP, and supported camera RAW photo preview.
+- EXIF inspection for supported files; RAW decoding through LibRaw WebAssembly when the browser and format are supported.
+- Non-destructive export to a separate PNG preview. The original image or RAW file is never overwritten.
+
+The former situation-picker panel has been removed. The sample composition is the starting point; users can also bring their own photograph.
 
 ## Run
 
-Open index.html through a local static server or visit the GitHub Pages deployment. No build step is required.
+Open `index.html` through a local static server or visit the GitHub Pages deployment. No build step is required.
 
 ## Privacy and dependencies
 
-Photographs are read and processed in the browser. They are not sent to a FRAME backend. The first use of EXIF inspection and RAW decoding loads the relevant open-source JavaScript/WebAssembly packages from jsDelivr; this requires an internet connection. The scene reference photographs are also loaded from Unsplash.
+Photographs are read and processed in the browser. They are not sent to a FRAME backend. EXIF inspection and RAW decoding load open-source JavaScript/WebAssembly packages from jsDelivr, and the sample reference photograph is loaded from Unsplash; these features need an internet connection on first use. If the sample image cannot load, FRAME displays an offline fallback and keeps the camera controls usable.
 
-## Important accuracy and quality notes
+## Accuracy notes
 
-- The camera engine is a learning model, not a manufacturer-specific camera/lens simulator. The live preview effects are illustrative.
-- Exposure estimates are relative to the selected scene baseline, not a calibrated light-meter reading. ND strength is modeled in full stops; the variable-density slider represents idealised filter transmission.
-- Focal length changes the displayed setting and recommendation; perspective depends on camera position, and the preview does not yet re-render optical field of view.
-- Depth of field depends on sensor size, focal length, aperture, focus distance, and subject distance. The current teaching overlay is intentionally approximate.
-- If EXIF is missing, the original camera settings cannot be reliably reconstructed from pixels alone. Any suggested settings are estimates.
-- RAW files are decoded locally with LibRaw into an 8-bit browser preview. The original RAW is preserved, but this version does not write edited RAW files or export 16-bit TIFF. PNG export is a separate preview copy, not a replacement for a RAW development workflow.
-- Export currently applies the exposure preview adjustment to a new PNG copy. It does not bake every teaching overlay or recreate the original RAW processing pipeline.
+- FRAME is a learning aid, not a manufacturer-specific camera, lens, sensor, or RAW-development simulator.
+- Exposure is an estimate in stops relative to a known reference. For an uploaded image, the meter uses EXIF as its baseline only when aperture, shutter speed, and ISO are all present. Otherwise it uses the sample reference and says so.
+- Focal length changes the preview framing as an illustration. A single flat photograph cannot reconstruct the additional scene information a wider lens would capture; perspective also depends on camera position.
+- Depth-of-field and motion effects are visual teaching approximations. Real depth of field depends on sensor size, focal length, aperture, focus distance, and subject distance; real motion blur depends on camera and subject movement.
+- ND strength is modeled in idealised full stops. Actual variable ND filters can have uneven transmission, colour casts, and cross-pattern artefacts.
+- RAW files are decoded locally into an 8-bit browser preview. Export creates a separate PNG preview, not an edited RAW or a full-quality 16-bit development.
 
-## Design and interaction
+## Interaction and recovery
 
-The interface is responsive, keyboard accessible, and supports reduced-motion preferences. The original source image remains unchanged; clear the selected image to return to the scene simulator.
+- Camera sliders, dropdowns, toggles, reset, recommendations, and export are synchronised.
+- Large files are rejected before decoding to avoid exhausting browser memory. The current in-browser import limit is 120 MB.
+- If EXIF or RAW libraries cannot load, the photo preview remains available where the browser can decode the image; the file metadata panel explains the limitation.
+- If a sample image fails to load, a local visual fallback is shown. Users can still explore settings or select their own photograph.
+- The interface supports responsive layouts, keyboard focus, and reduced-motion preferences.
