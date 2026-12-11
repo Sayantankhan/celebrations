@@ -6,9 +6,9 @@ A local-first, browser-based photography learning tool. The GitHub Pages site ru
 
 - Scene presets: Bengali wedding, wedding/event, group portrait, portrait, landscape, wildlife, sports/action, street, night, product, and architecture.
 - Shooting conditions: available light, subject movement, and number of people/subjects.
-- Six camera controls: focal length, aperture, shutter speed, ISO, exposure compensation, and white balance.
+- Seven camera controls: focal length, aperture, shutter speed, ISO, exposure compensation, white balance, and a variable-strength ND filter (1–10 stops, ND2–ND1000). ND attenuation feeds the exposure estimate and suggested settings.
 - Live exposure-triangle estimate relative to each scene's baseline.
-- Rule-based recommendations that adapt to scene and shooting conditions.
+- Rule-based recommendations that adapt to scene and shooting conditions, including stop-based ND compensation.
 - Teaching overlays for depth of field, motion blur, ISO noise, white balance, and exposure.
 - Local JPEG/PNG/WebP photo preview and EXIF inspection.
 - Browser-side RAW decoding through LibRaw WebAssembly (CR2, NEF, ARW, DNG and other formats supported by the LibRaw build).
@@ -25,7 +25,7 @@ Photographs are read and processed in the browser. They are not sent to a FRAME 
 ## Important accuracy and quality notes
 
 - The camera engine is a learning model, not a manufacturer-specific camera/lens simulator. The live preview effects are illustrative.
-- Exposure estimates are relative to the selected scene baseline, not a calibrated light-meter reading.
+- Exposure estimates are relative to the selected scene baseline, not a calibrated light-meter reading. ND strength is modeled in full stops; the variable-density slider represents idealised filter transmission.
 - Focal length changes the displayed setting and recommendation; perspective depends on camera position, and the preview does not yet re-render optical field of view.
 - Depth of field depends on sensor size, focal length, aperture, focus distance, and subject distance. The current teaching overlay is intentionally approximate.
 - If EXIF is missing, the original camera settings cannot be reliably reconstructed from pixels alone. Any suggested settings are estimates.
