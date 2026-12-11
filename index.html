@@ -27,6 +27,30 @@ main{max-width:1600px;margin:auto;padding:34px clamp(16px,3vw,46px) 70px}.intro{
 @media(max-width:760px){.topbar{height:60px}.brand-sub,.local-pill{display:none}main{padding-top:25px}.intro{display:block}.intro-copy{margin-top:10px;max-width:500px}.workspace{grid-template-columns:1fr}.side-panel{grid-row:auto;padding:12px;overflow:hidden}.scene-list{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.scene-btn{width:auto;white-space:nowrap;flex:0 0 auto;padding:8px}.scene-foot{display:none}.right-panel{grid-column:auto;display:block}.photo-stage{min-height:230px;aspect-ratio:1.25}.condition-row{grid-template-columns:1fr 1fr}.condition:first-child{grid-column:1/-1}.more-grid{grid-template-columns:1fr}.footer{display:block;line-height:1.8}}
 @media(max-width:430px){.intro h1{font-size:34px}.scene-toolbar{align-items:flex-start;flex-direction:column}.photo-stage{aspect-ratio:1.05;min-height:250px}.histogram{width:84px}.stage-bottom strong{font-size:21px}.condition-row{gap:6px}.right-panel{padding:15px}.top-actions .quiet-btn{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* FRAME camera-first redesign */
+:root{color-scheme:dark;--paper:#171a19;--paper2:#202523;--ink:#f1f0e9;--muted:#9aa49c;--line:#353d38;--accent:#d68a5c;--accent2:#f0b58b;--olive:#a8c29d}
+html{background:var(--paper)}body{background:radial-gradient(ellipse at 16% 0%,rgba(214,138,92,.09),transparent 32%),var(--paper);color:var(--ink)}
+.topbar{height:68px;background:rgba(23,26,25,.94);border-color:var(--line);padding-inline:clamp(18px,4vw,58px)}
+.brand-mark,.brand-mark:before{border-color:var(--accent)}.brand-name{color:var(--ink)}.brand-sub{color:var(--muted)}.local-pill{color:var(--olive)}.quiet-btn{border-color:var(--line);color:var(--ink)}.quiet-btn:hover{border-color:var(--accent)}
+main{max-width:1500px;padding-top:36px}.intro{margin-bottom:27px;align-items:end}.intro h1{font-family:var(--serif);font-size:clamp(34px,4vw,51px);font-weight:500;letter-spacing:-.045em}.intro h1 em{color:var(--accent2)}.intro-copy{max-width:390px;color:var(--muted);font-size:12px;line-height:1.75}
+.workspace{grid-template-columns:minmax(0,1.15fr) minmax(390px,.85fr);gap:18px}
+.panel{background:rgba(32,37,35,.96);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 55px rgba(0,0,0,.18)}
+.center{min-width:0}.scene-toolbar{margin:0 2px 12px}.scene-name{font:500 20px var(--serif);color:var(--ink)}.scene-tags .tag{border-color:var(--line);color:var(--muted);background:#202523}
+.photo-stage{border-radius:8px;min-height:340px;box-shadow:0 18px 48px rgba(0,0,0,.28)}.photo-backdrop{filter:brightness(var(--brightness,1)) saturate(var(--saturation,1)) sepia(var(--sepia,0))}.photo-stage:after{background:linear-gradient(180deg,rgba(10,14,12,.35),transparent 25%,transparent 66%,rgba(10,14,12,.58))}
+.stage-top,.stage-bottom{color:#fff}.stage-label,.stage-status,.stage-bottom span{font-family:var(--mono)}.focus-window{border-color:rgba(255,255,255,.75)}
+.preview-caption{color:var(--muted);margin:10px 2px 14px}.switch{color:var(--muted)}.switch input{accent-color:var(--accent)}
+.condition-row{gap:8px;margin-top:14px}.condition{background:#1a201d;border:1px solid var(--line);border-radius:7px;padding:11px}.condition label{color:#89958c}.condition select{color:var(--ink)}.condition option{background:#202523;color:var(--ink)}
+.right-panel{padding:18px 18px 16px;background:rgba(32,37,35,.98)}.right-head h2{font:500 21px var(--serif);letter-spacing:-.02em}.reset-btn{color:var(--accent2)}.setting{border-color:var(--line);padding:13px 0}.setting-name{color:var(--ink);font-size:11px}.setting-value{color:var(--accent2);font-size:14px}.setting-hint{color:var(--muted);font-size:10px;line-height:1.55}.range{height:5px;background:linear-gradient(90deg,var(--accent) 0 var(--fill,40%),#3a433d var(--fill,40%) 100%);touch-action:pan-y}.range::-webkit-slider-thumb{background:var(--accent2);border-color:#202523;box-shadow:0 0 0 1px var(--accent2)}.range::-moz-range-thumb{background:var(--accent2);border-color:#202523;box-shadow:0 0 0 1px var(--accent2)}.range-labels{color:#8c978e}.mini-select{background:#1a201d;border-color:var(--line2);color:var(--ink);border-radius:5px}
+.exposure-card{background:#1a211d;border:1px solid #46534a;border-radius:8px}.exposure-head span:first-child{color:#aeb9af}.ev-value{color:var(--accent2)}.meter{background:#414b43}.meter-fill{background:linear-gradient(90deg,#a66d4d,#e3aa7e)}.meter-labels{color:#89948b}.exposure-note{color:#aeb9af}
+.recommend{background:#29231f;border:1px solid #594332;border-radius:8px}.recommend-head strong{font:500 17px var(--serif);color:#f1e6dc}.recommend-mark{color:var(--olive)}.recommend p{color:#c1b6a9}.recommend-item{border-color:#55483b}.recommend-item span{color:#a69a8b}.recommend-item b{color:#f0d1b8}.apply-btn{background:var(--accent);color:#211a15;border-radius:5px;font-weight:700}.apply-btn:hover{background:var(--accent2)}
+.more-grid{gap:18px;margin-top:18px}.lower-panel{background:rgba(32,37,35,.96);border-color:var(--line);border-radius:10px;padding:20px}.lower-panel h3{font:500 21px var(--serif);color:var(--ink)}.lower-intro{color:var(--muted);line-height:1.65}.upload-zone{background:#1a201d;border-color:#566159;border-radius:7px}.upload-zone:hover,.upload-zone.drag{background:#29231f;border-color:var(--accent)}.upload-icon{border-color:#6b5949;color:var(--accent2)}.upload-zone span{color:var(--muted)}.file-meta{background:#171c19;color:#aeb9af}.small-btn{border-color:var(--line2);color:var(--ink);border-radius:5px}.small-btn.primary{background:var(--ink);color:#171a19;border-color:var(--ink)}.coach-icon{border-color:#59665b;color:var(--accent2)}.coach-row p{color:var(--muted)}.footer{border-color:var(--line);color:#78847b}
+.toast{background:var(--accent2);color:#211a15}
+::selection{background:#8f5b3d;color:#fff}
+@media(max-width:1180px){.workspace{grid-template-columns:minmax(0,1fr) minmax(340px,.9fr)}.right-panel{grid-column:auto;display:block}.side-panel{display:none}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.right-panel{grid-column:auto}.intro{display:block}.intro-copy{margin-top:10px;max-width:520px}.photo-stage{min-height:260px}.condition-row{grid-template-columns:1fr 1fr}.condition:first-child{grid-column:1/-1}.more-grid{grid-template-columns:1fr}}
+@media(max-width:430px){.intro h1{font-size:34px}.photo-stage{aspect-ratio:1.15;min-height:240px}.right-panel{padding:15px}.lower-panel{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -41,23 +65,7 @@ main{max-width:1600px;margin:auto;padding:34px clamp(16px,3vw,46px) 70px}.intro{
     <p class="intro-copy">Choose a moment, shape the light, and see how your camera settings change the photograph. No jargon required. No image uploads to a server.</p>
   </section>
   <div class="workspace">
-    <aside class="panel side-panel">
-      <p class="panel-heading">Choose a situation</p>
-      <nav class="scene-list" id="sceneList" aria-label="Photography scenes">
-        <button class="scene-btn active" data-scene="bengali" type="button"><span class="scene-icon">01</span>Bengali wedding</button>
-        <button class="scene-btn" data-scene="wedding" type="button"><span class="scene-icon">02</span>Wedding / event</button>
-        <button class="scene-btn" data-scene="group" type="button"><span class="scene-icon">03</span>Group portrait</button>
-        <button class="scene-btn" data-scene="portrait" type="button"><span class="scene-icon">04</span>Portrait</button>
-        <button class="scene-btn" data-scene="landscape" type="button"><span class="scene-icon">05</span>Landscape</button>
-        <button class="scene-btn" data-scene="wildlife" type="button"><span class="scene-icon">06</span>Wildlife</button>
-        <button class="scene-btn" data-scene="action" type="button"><span class="scene-icon">07</span>Sports & action</button>
-        <button class="scene-btn" data-scene="street" type="button"><span class="scene-icon">08</span>Street</button>
-        <button class="scene-btn" data-scene="night" type="button"><span class="scene-icon">09</span>Night photography</button>
-        <button class="scene-btn" data-scene="product" type="button"><span class="scene-icon">10</span>Product</button>
-        <button class="scene-btn" data-scene="architecture" type="button"><span class="scene-icon">11</span>Architecture</button>
-      </nav>
-      <div class="scene-foot">Every scene starts with a practical baseline. Change the conditions to make the recommendation yours.</div>
-    </aside>
+
 
     <section class="center" aria-label="Camera preview">
       <div class="scene-toolbar"><div class="scene-name" id="sceneTitle">A Bengali wedding, indoors</div><div class="scene-tags"><span class="tag" id="sceneTag">Group · ceremony</span><span class="tag">Illustrative preview</span></div></div>
@@ -174,7 +182,7 @@ const shutterLabels=['30s','15s','8s','4s','2s','1s','1/2s','1/4s','1/8s','1/15s
 const isoValues=[100,200,400,800,1600,3200,6400,12800,25600];
 const wbModes={auto:{label:'Auto',temp:5000},daylight:{label:'Daylight',temp:5500},cloudy:{label:'Cloudy',temp:6500},shade:{label:'Shade',temp:7500},tungsten:{label:'Tungsten',temp:3200},kelvin:{label:'5600K',temp:5600}};
 const scenes={
- bengali:{title:'A Bengali wedding, indoors',tag:'Group · ceremony',label:'BENGALI WEDDING',image:'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=88',f:50,a:6,s:13,i:3,light:'indoor',move:'moderate',subjects:'4',copy:'A group around the mandap needs enough depth of field for faces at different distances. Keep the shutter fast enough for small gestures, then raise ISO if the room is dim.'},
+ bengali:{title:'Live camera preview',tag:'Sample composition',label:'CAMERA PREVIEW',image:'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=88',f:50,a:6,s:13,i:3,light:'indoor',move:'moderate',subjects:'4',copy:'Use the controls to explore how aperture, shutter speed, ISO, focal length, exposure, white balance and ND filtration change the image.'},
  wedding:{title:'A wedding celebration',tag:'Event · candid',label:'WEDDING / EVENT',image:'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1800&q=88',f:35,a:3,s:13,i:3,light:'indoor',move:'moderate',subjects:'2',copy:'Events change quickly. A moderately wide aperture and a shutter around 1/250s are a flexible starting point. Watch the light as you move between rooms.'},
  group:{title:'A group portrait',tag:'People · multiple planes',label:'GROUP PORTRAIT',image:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=88',f:35,a:6,s:13,i:2,light:'bright',move:'still',subjects:'8',copy:'Arrange people on a similar focus plane when possible. Use f/5.6–f/8 as a starting point for larger groups, then check focus on the front and back rows.'},
  portrait:{title:'A portrait in soft light',tag:'Portrait · single subject',label:'PORTRAIT',image:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1800&q=88',f:85,a:2,s:13,i:1,light:'golden',move:'still',subjects:'1',copy:'A wider aperture can separate a single subject from the background. Focus on the nearest eye and leave enough shutter speed for natural movement.'},
@@ -194,7 +202,7 @@ function rangeFill(el){const min=Number(el.min),max=Number(el.max),v=Number(el.v
 function setRange(id,value){$(id).value=value;rangeFill($(id))}
 function fmtShutter(index){return shutterLabels[Math.max(0,Math.min(shutterLabels.length-1,index))]}
 function fmtA(index){return 'f/'+apertures[index]}
-function fmtWB(){return wbModes[state.wbMode].label}\nfunction ndLabel(stops){const factor=Math.pow(2,stops);return (stops===10?'ND1000':'ND'+factor)+' · '+stops+' stop'+(stops===1?'':'s')}
+function fmtWB(){return wbModes[state.wbMode].label};function ndLabel(stops){const factor=Math.pow(2,stops);return (stops===10?'ND1000':'ND'+factor)+' · '+stops+' stop'+(stops===1?'':'s')}
 function currentEV(){const base=sceneDefaults();const apertureRatio=Math.pow(apertures[base.a]/apertures[state.a],2);const shutterRatio=shutterSeconds[state.s]/shutterSeconds[base.s];const isoRatio=isoValues[state.i]/isoValues[base.i];return Math.log2(Math.max(.00001,apertureRatio*shutterRatio*isoRatio))+state.ev-(state.ndEnabled?state.ndStops:0)}
 function sceneDefaults(){const p=scenes[current];return {a:p.a,s:p.s,i:p.i}}
 function setStageImage(url){$('photoBackdrop').style.backgroundImage='url("'+url+'")'}
@@ -210,7 +218,7 @@ if(state.s>=13)notes.push(['↗','Freezing movement','A fast shutter helps freez
 notes.push(['ISO','Signal and noise','ISO '+isoValues[state.i]+' is '+(state.i<=2?'a relatively clean starting point.':state.i>=5?'likely to show more visible noise, especially in shadows.':'a practical compromise between brightness and noise.')]);
 $('coachList').innerHTML=notes.map(n=>'<div class="coach-row"><span class="coach-icon">'+n[0]+'</span><div><strong>'+n[1]+'</strong><p>'+n[2]+'</p></div></div>').join('');
 }
-['focal','aperture','shutter','iso','ev','wb','ndStops'].forEach(id=>$(id).addEventListener('input',e=>{state[id]=Number(e.target.value);if(id==='wb')state.wbMode=['auto','daylight','cloudy','shade','tungsten','kelvin'][state.wb]||'auto';update();}));\n$('ndEnabled').addEventListener('change',e=>{state.ndEnabled=e.target.checked;update();});
+['focal','aperture','shutter','iso','ev','wb','ndStops'].forEach(id=>$(id).addEventListener('input',e=>{state[id]=Number(e.target.value);if(id==='wb')state.wbMode=['auto','daylight','cloudy','shade','tungsten','kelvin'][state.wb]||'auto';update();}));$('ndEnabled').addEventListener('change',e=>{state.ndEnabled=e.target.checked;update();});
 $('wbMode').addEventListener('change',e=>{state.wbMode=e.target.value;state.wb=['auto','daylight','cloudy','shade','tungsten','kelvin'].indexOf(state.wbMode);setRange('wb',state.wb);update();});
 ['light','movement','subjects'].forEach(id=>$(id).addEventListener('change',e=>{state[id==='movement'?'move':id==='subjects'?'subjects':'light']=e.target.value;update();}));
 document.querySelectorAll('.scene-btn').forEach(b=>b.addEventListener('click',()=>loadScene(b.dataset.scene)));
