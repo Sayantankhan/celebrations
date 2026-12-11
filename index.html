@@ -218,7 +218,7 @@ if(state.s>=13)notes.push(['↗','Freezing movement','A fast shutter helps freez
 notes.push(['ISO','Signal and noise','ISO '+isoValues[state.i]+' is '+(state.i<=2?'a relatively clean starting point.':state.i>=5?'likely to show more visible noise, especially in shadows.':'a practical compromise between brightness and noise.')]);
 $('coachList').innerHTML=notes.map(n=>'<div class="coach-row"><span class="coach-icon">'+n[0]+'</span><div><strong>'+n[1]+'</strong><p>'+n[2]+'</p></div></div>').join('');
 }
-['focal','aperture','shutter','iso','ev','wb','ndStops'].forEach(id=>$(id).addEventListener('input',e=>{state[id]=Number(e.target.value);if(id==='wb')state.wbMode=['auto','daylight','cloudy','shade','tungsten','kelvin'][state.wb]||'auto';update();}));$('ndEnabled').addEventListener('change',e=>{state.ndEnabled=e.target.checked;update();});
+['focal','aperture','shutter','iso','ev','wb','ndStops'].forEach(id=>$(id).addEventListener('input',e=>{const key=({focal:'f',aperture:'a',shutter:'s',iso:'i'})[id]||id;state[key]=Number(e.target.value);if(id==='wb')state.wbMode=['auto','daylight','cloudy','shade','tungsten','kelvin'][state.wb]||'auto';update();}));$('ndEnabled').addEventListener('change',e=>{state.ndEnabled=e.target.checked;update();});
 $('wbMode').addEventListener('change',e=>{state.wbMode=e.target.value;state.wb=['auto','daylight','cloudy','shade','tungsten','kelvin'].indexOf(state.wbMode);setRange('wb',state.wb);update();});
 ['light','movement','subjects'].forEach(id=>$(id).addEventListener('change',e=>{state[id==='movement'?'move':id==='subjects'?'subjects':'light']=e.target.value;update();}));
 document.querySelectorAll('.scene-btn').forEach(b=>b.addEventListener('click',()=>loadScene(b.dataset.scene)));
