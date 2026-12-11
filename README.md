@@ -9,7 +9,7 @@ FRAME is a local-first photography learning tool. It runs as a static GitHub Pag
 - Recommendations select an aperture based on subject count, enforce a shutter guideline based on focal length / APS-C crop and subject movement, then solve ISO to balance exposure. If the available aperture and ISO range cannot fully compensate, the residual is visible.
 - Depth of field is calculated with thin-lens hyperfocal equations, using an APS-C reference profile (1.5x crop, 0.019 mm circle of confusion), focal length, aperture and a selectable focus distance. Near focus, far focus and hyperfocal distance are displayed.
 - Shutter speed is evaluated against a reciprocal-focal-length guideline and a movement guideline (still, moderate, fast). A static image cannot show actual motion blur.
-- Focal length crops tighter relative to the source frame. A flat photograph cannot reveal additional scene area at a wider focal length, and perspective changes only when camera position changes.
+- Horizontal and vertical field of view are calculated from the APS-C sensor dimensions and focal length. Longer focal lengths crop tighter relative to the source frame. A flat photograph cannot reveal additional scene area at a wider focal length, and perspective changes only when camera position changes.
 - White-balance and ISO-grain preview treatments are illustrative; they are not sensor-accurate RAW processing or a calibrated colour pipeline.
 
 ## Photo workflow
